@@ -1,0 +1,14 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  security-scan:
+    uses: lampkicking/security-workflow-templates/.github/workflows/security-scan-selfhosted-v2.yml@main
+    secrets:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_SECURITY_WEBHOOK_URL }}
+      SEC_METRICS_ENDPOINT: ${{ secrets.SEC_METRICS_ENDPOINT }}
